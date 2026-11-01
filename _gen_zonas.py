@@ -130,7 +130,7 @@ def pagina(z):
         <p class="label">Cómo llegar</p>
         <h2>Plaza Trípode<em>dentro de Bosque Real</em></h2>
         <p class="lede">{z['llegar']} Dile al valet que vienes a Zentro y no pagas estacionamiento.</p>
-        <div class="ctas"><a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=Zentro+Community+Fitness+Bosque+Real" target="_blank" rel="noopener">Abrir en Google Maps</a><a class="btn line" href="https://wa.me/525585418713" target="_blank" rel="noopener">WhatsApp</a></div>
+        <div class="ctas"><a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=Zentro+Community+Fitness+Bosque+Real" target="_blank" rel="noopener">Abrir en Google Maps</a><a class="btn line" href="https://wa.me/15672085577" target="_blank" rel="noopener">WhatsApp</a></div>
       </div>
     </div>
   </div>
@@ -155,7 +155,8 @@ def pagina(z):
     <div class="contact">
       <p><small>Dirección</small>Blvd. Bosque Real 85, Plaza Trípode, Piso R, Bosque Real, Huixquilucan, Edo. de México, 52774</p>
       <p><small>Cerca de</small>Interlomas, La Herradura, Tecamachalco y Huixquilucan</p>
-      <p><small>Teléfono y WhatsApp</small>55 8541 8713</p>
+      <p><small>WhatsApp</small>+1 567 208 5577</p>
+        <p><small>Llamadas</small>55 8541 8713</p>
     </div>
   </div>
 </section>
