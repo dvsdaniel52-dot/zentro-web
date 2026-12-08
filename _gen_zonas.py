@@ -1,13 +1,24 @@
 #!/usr/bin/env python3
 """Genera las páginas por zona (SEO local): gym cerca de Interlomas, La Herradura y en Huixquilucan.
-Toma el diseño (estilos, menú, pie y botón de WhatsApp) de hyrox-bosque-real/index.html. Correr: python _gen_zonas.py"""
+Toma el diseño (hoja de estilos y fuentes, menú, pie, botón fijo de WhatsApp, Muro de Resultados y «Qué pasa cuando
+escribes») de hyrox-bosque-real/index.html, para que todas las páginas se vean igual. Correr: python _gen_zonas.py
+Rediseño 8-dic-2026: la meta de cada página es que la persona pida información por WhatsApp."""
 import json, os, re
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 BASE = open(os.path.join(AQUI, "hyrox-bosque-real", "index.html"), encoding="utf-8").read()
-ESTILO = BASE[BASE.index("<style>"):BASE.index("</style>") + len("</style>")]
-MENU = BASE[BASE.index('<header class="nav">'):BASE.index("</header>") + len("</header>")]
+
+
+def entre(a, b):
+    return BASE[BASE.index(a):BASE.index(b) + len(b)]
+
+
+ESTILO = entre("<!--diseño-->", "<!--/diseño-->")
+MENU = entre('<header class="nav">', "</header>")
+PRUEBA = entre("<!--prueba-->", "<!--/prueba-->")
+PASOS = entre("<!--pasos-->", "<!--/pasos-->")
 PIE = BASE[BASE.index("</main>") + len("</main>"):]
+WA = re.search(r'<a class="btn wa" href="https://wa\.me/15672085577[^"]*" target="_blank" rel="noopener">[^<]*</a>', BASE).group(0)
 
 GYM = {"@type": "ExerciseGym", "@id": "https://zentrocf.com/#gym", "name": "Zentro Community Fitness",
        "url": "https://zentrocf.com/", "telephone": "+52 55 8541 8713",
@@ -70,9 +81,6 @@ def pagina(z):
 <meta name="theme-color" content="#1B2227">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/img/icon-512.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital@0;1&display=swap">
 {ESTILO}
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=2)}
@@ -89,16 +97,18 @@ def pagina(z):
       <h1><span class="where">Gym en Bosque Real · Plaza Trípode</span><span class="a">{z['h1a']}</span><span class="b">{z['h1b']}</span></h1>
       <p class="sub">{z['sub']}</p>
       <div class="ctas">
-        <a class="btn solid" href="https://app.zentrocf.com/agenda/inbody" target="_blank" rel="noopener">Agenda tu InBody gratis</a>
-        <a class="btn line" href="https://app.zentrocf.com/agenda/clase-muestra" target="_blank" rel="noopener">Toma una clase muestra</a>
+        {WA}
+        <a class="btn ghost" href="https://app.zentrocf.com/agenda/inbody" target="_blank" rel="noopener">Agenda tu InBody gratis</a>
       </div>
-      <p class="micro">El InBody y la clase muestra no cuestan nada.</p>
+      <p class="micro"><span>El InBody y la clase muestra no cuestan nada.</span><span>Te contestamos al momento por WhatsApp</span></p>
     </div>
-    <figure class="hero-fig"><img src="/img/portada.jpg" alt="Clase en Zentro Community Fitness, gym en Bosque Real" loading="eager"></figure>
+    <figure class="hero-fig retrato"><img src="/img/portada.jpg" width="720" height="844" fetchpriority="high" alt="Clase en Zentro Community Fitness, gym en Bosque Real"></figure>
   </div>
 </section>
 
-<section class="piedra">
+{PRUEBA}
+
+<section class="claro">
   <div class="inner">
     <p class="label">Qué entrenas</p>
     <h2>Cuatro clases,<em>un coach contigo</em></h2>
@@ -110,6 +120,10 @@ def pagina(z):
         <a href="/booty-camp-bosque-real/">Booty Camp</a>
         <a href="/inbody-gratis/">InBody gratis</a>
     </nav>
+    <div class="cta-fin">
+      {WA}
+      <p>¿No sabes qué clase te conviene? <b>Pregúntanos</b> y te recomendamos según tu meta.</p>
+    </div>
   </div>
 </section>
 
@@ -130,18 +144,24 @@ def pagina(z):
         <p class="label">Cómo llegar</p>
         <h2>Plaza Trípode<em>dentro de Bosque Real</em></h2>
         <p class="lede">{z['llegar']} Dile al valet que vienes a Zentro y no pagas estacionamiento.</p>
-        <div class="ctas"><a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=Zentro+Community+Fitness+Bosque+Real" target="_blank" rel="noopener">Abrir en Google Maps</a><a class="btn line" href="https://wa.me/15672085577" target="_blank" rel="noopener">WhatsApp</a></div>
+        <div class="ctas">{WA}<a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Zentro+Community+Fitness+Bosque+Real" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="piedra">
+{PASOS}
+
+<section class="claro">
   <div class="inner">
     <p class="label">Preguntas frecuentes</p>
     <h2>Antes de venir</h2>
     <div class="faq">
 {faq_html}
+    </div>
+    <div class="cta-fin">
+      {WA}
+      <p>¿Otra pregunta? <b>Escríbenos</b>, te contestamos al momento.</p>
     </div>
   </div>
 </section>
@@ -151,9 +171,11 @@ def pagina(z):
     <div>
       <p class="label">Contacto</p>
       <h2>Zentro Community<em>Fitness</em></h2>
+      <div class="ctas">{WA}</div>
     </div>
     <div class="contact">
       <p><small>Dirección</small>Blvd. Bosque Real 85, Plaza Trípode, Piso R, Bosque Real, Huixquilucan, Edo. de México, 52774</p>
+      <p><small>Referencia</small>Junto al Hospital NOOR. Dile al valet que vienes a Zentro y no pagas estacionamiento.</p>
       <p><small>Cerca de</small>Interlomas, La Herradura, Tecamachalco y Huixquilucan</p>
       <p><small>WhatsApp</small>+1 567 208 5577</p>
         <p><small>Llamadas</small>55 8541 8713</p>
