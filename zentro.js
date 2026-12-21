@@ -3,6 +3,24 @@
    2) Flechas del Muro de Resultados en escritorio. Sin librerías. */
 (function () {
   "use strict";
+
+  // Aviso de horario especial: sale solo entre sus fechas (hora de México) y se quita solo.
+  // Fin de año 2026 (Daniel, 8-dic-2026; mismo horario cargado en la App).
+  var AVISOS = [{
+    hasta: "2027-01-07T00:00:00-06:00",
+    html: "<b>Horario de fin de año:</b> del 23 de diciembre al 6 de enero, clases a las 8:30 y a las 17:00 (el 24, 25, 26, 31, 1.º y 2 cambian)."
+  }];
+  var ahora = Date.now();
+  AVISOS.forEach(function (a) {
+    if (ahora >= Date.parse(a.hasta)) return;
+    var nav = document.querySelector("header.nav");
+    if (!nav) return;
+    var caja = document.createElement("div");
+    caja.className = "aviso";
+    caja.setAttribute("role", "note");
+    caja.innerHTML = '<div class="inner"><span>' + a.html + '</span><a href="/#horario">Ver cada día</a></div>';
+    nav.parentNode.insertBefore(caja, nav);
+  });
   var raiz = document.documentElement;
   var quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var piezas = document.querySelectorAll(".rv");

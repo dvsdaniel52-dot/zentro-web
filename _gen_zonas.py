@@ -2,7 +2,8 @@
 """Genera las páginas por zona (SEO local): gym cerca de Interlomas, La Herradura y en Huixquilucan.
 Toma el diseño (hoja de estilos y fuentes, menú, pie, botón fijo de WhatsApp, Muro de Resultados y «Qué pasa cuando
 escribes») de hyrox-bosque-real/index.html, para que todas las páginas se vean igual. Correr: python _gen_zonas.py
-Rediseño 8-dic-2026: la meta de cada página es que la persona pida información por WhatsApp."""
+Rediseño 8-dic-2026: la meta de cada página es que la persona pida información por WhatsApp.
+21-dic-2026: texto, ruta, horario y preguntas propios de cada zona (para Google)."""
 import json, os, re
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -26,31 +27,40 @@ GYM = {"@type": "ExerciseGym", "@id": "https://zentrocf.com/#gym", "name": "Zent
                    "addressLocality": "Huixquilucan", "addressRegion": "Estado de México", "postalCode": "52774",
                    "addressCountry": "MX"}}
 
+# 21-dic-2026: cada zona con texto propio (antes eran 85-90% iguales y Google las puede tomar como copias).
+# Distancias y tiempos: Google Maps, lunes 21-dic-2026 por la tarde (con tráfico normal de esa hora).
 ZONAS = [
     {"slug": "gym-interlomas", "zona": "Interlomas", "h1a": "Gym cerca", "h1b": "de Interlomas",
-     "title": "Gym cerca de Interlomas | Functional, HYROX y Calistenia | Zentro",
-     "desc": "Gym boutique a unos minutos de Interlomas, dentro de Bosque Real: Functional Training, HYROX, Calistenia y Booty Camp con coach, en grupos chicos. InBody y clase muestra sin costo.",
-     "sub": "Si vives o trabajas en Interlomas, Zentro te queda a la vuelta: estamos dentro de Bosque Real, en Plaza Trípode. Clases en grupos chicos, con un coach que sabe tu nombre y te corrige la técnica.",
-     "llegar": "Desde Interlomas llegas por el Blvd. Bosque Real. Plaza Trípode está junto al Hospital NOOR, frente a la glorieta roja. Zentro está en el Piso R.",
-     "faq": [("¿Zentro está en Interlomas?", "No: estamos dentro de Bosque Real, en Plaza Trípode (Blvd. Bosque Real 85), a unos minutos de Interlomas. Muchos de nuestros socios viven o trabajan en Interlomas."),
-             ("¿A qué hora puedo entrenar si trabajo en Interlomas?", "Hay clases desde las 5:40 de la mañana y hasta las 19:20 de lunes a viernes, y el sábado a las 7:30 y 9:00. Puedes venir antes o después de la oficina."),
-             ("¿Dónde me estaciono?", "En el valet de Plaza Trípode. Dile que vienes a Zentro y no pagas estacionamiento.")]},
+     "title": "Gym cerca de Interlomas, en Bosque Real | Clases con coach · Zentro",
+     "desc": "Gimnasio a unos 8 km de Interlomas, por el Viaducto Bosque Real: Functional Training, HYROX y Calistenia con coach en grupos chicos. Valet sin costo e InBody gratis.",
+     "sub": "Si vives o trabajas en Interlomas, Zentro te queda a unos 8 km, dentro de Bosque Real. Entrenas en grupos chicos, con un coach que sabe tu nombre, y mides tu avance con InBody.",
+     "ruta": [("Desde", "Centro Comercial Interlomas"), ("Distancia", "8 a 9 km"), ("En coche", "unos 17 minutos, según Google Maps"),
+              ("Por", "el Viaducto Bosque Real–Interlomas y el Blvd. Bosque Real"), ("Llegas a", "Plaza Trípode, junto al Hospital NOOR. Zentro está en el Piso R")],
+     "horas": "Si trabajas en Interlomas, entrena antes de la oficina: la clase de HYROX de las 5:40 y la de Functional de las 6:00 terminan antes de las 7:15. En la tarde hay a las 17:00, 18:10 y 19:20.",
+     "faq": [("¿Zentro está en Interlomas?", "No: estamos dentro de Bosque Real, en Plaza Trípode (Blvd. Bosque Real 85), a unos 8 km del Centro Comercial Interlomas. Según Google Maps son unos 17 minutos en coche por el Viaducto Bosque Real."),
+             ("¿Puedo entrenar antes o después de la oficina?", "Sí. Entre semana hay clase desde las 5:40 y hasta las 19:20. Las de 5:40 y 6:00 terminan antes de las 7:15, y en la tarde hay a las 17:00, 18:10 y 19:20."),
+             ("¿Hay clases de HYROX cerca de Interlomas?", "Sí. En Zentro hay HYROX con coach de lunes a viernes a las 5:40, 8:00 y 18:10: carrera y estaciones como sled, SkiErg, remo y wall balls.")]},
     {"slug": "gym-la-herradura", "zona": "La Herradura", "h1a": "Gym cerca", "h1b": "de La Herradura",
-     "title": "Gym cerca de La Herradura | Clases con coach en Bosque Real | Zentro",
-     "desc": "Gym boutique cerca de La Herradura, dentro de Bosque Real: Functional Training, HYROX, Calistenia y Booty Camp con coach, en grupos chicos. InBody y clase muestra sin costo.",
-     "sub": "Si vives en La Herradura, tienes un gym con coach muy cerca: Zentro está dentro de Bosque Real, en Plaza Trípode. Entrenas en grupos chicos, a tu nivel, y mides tu avance con InBody.",
-     "llegar": "Desde La Herradura llegas por el Blvd. Bosque Real. Plaza Trípode está junto al Hospital NOOR, frente a la glorieta roja. Zentro está en el Piso R.",
-     "faq": [("¿Zentro está en La Herradura?", "No: estamos dentro de Bosque Real, en Plaza Trípode (Blvd. Bosque Real 85), muy cerca de La Herradura."),
-             ("¿Necesito experiencia?", "No. Las clases son para cualquier nivel: el coach ajusta cargas y ejercicios a ti desde el primer día."),
-             ("¿Dónde me estaciono?", "En el valet de Plaza Trípode. Dile que vienes a Zentro y no pagas estacionamiento.")]},
+     "title": "Gym cerca de La Herradura, en Bosque Real | Clases con coach · Zentro",
+     "desc": "Gimnasio a unos 10 km de La Herradura, por el Blvd. Bosque Real: clases con coach en grupos chicos, en la mañana y en la tarde. Estacionamiento sin costo e InBody gratis.",
+     "sub": "Si vives en La Herradura, Zentro te queda a unos 10 km por el Blvd. Bosque Real. Clases en grupos chicos para cualquier nivel, con un coach que ajusta cada ejercicio a ti.",
+     "ruta": [("Desde", "Paseo de la Herradura"), ("Distancia", "9.5 a 10 km"), ("En coche", "unos 18 minutos, según Google Maps"),
+              ("Por", "el Blvd. Bosque Real"), ("Llegas a", "Plaza Trípode, junto al Hospital NOOR. Zentro está en el Piso R")],
+     "horas": "Si prefieres entrenar a media mañana: Functional Training a las 8:30 y 9:45, y a las 9:00 Calistenia (lunes, miércoles y viernes) o Booty Camp (martes y jueves).",
+     "faq": [("¿Zentro está en La Herradura?", "No: estamos dentro de Bosque Real, en Plaza Trípode, a unos 10 km de Paseo de la Herradura por el Blvd. Bosque Real. Según Google Maps son unos 18 minutos en coche."),
+             ("¿Hay clases a media mañana?", "Sí. Functional Training a las 8:30 y a las 9:45, y a las 9:00 Calistenia (lunes, miércoles y viernes) o Booty Camp (martes y jueves)."),
+             ("¿Necesito experiencia?", "No. Las clases son para cualquier nivel: el coach ajusta cargas y ejercicios a ti desde el primer día.")]},
     {"slug": "gym-huixquilucan", "zona": "Huixquilucan", "h1a": "Gym en", "h1b": "Huixquilucan",
-     "title": "Gym en Huixquilucan | Bosque Real · Clases con coach | Zentro",
-     "desc": "Gym boutique en Huixquilucan, dentro de Bosque Real: Functional Training, HYROX, Calistenia y Booty Camp con coach, en grupos chicos. InBody y clase muestra sin costo.",
-     "sub": "Zentro es un gym boutique en Huixquilucan, dentro de Bosque Real. Clases en grupos chicos de Functional Training, HYROX, Calistenia y Booty Camp, con coach y con tu avance medido en InBody.",
-     "llegar": "Estamos en Blvd. Bosque Real 85, Plaza Trípode, Piso R, dentro de Bosque Real (Huixquilucan). Plaza Trípode está junto al Hospital NOOR, frente a la glorieta roja.",
+     "title": "Gimnasio en Huixquilucan con coach | Gym en Bosque Real · Zentro",
+     "desc": "Gym en Huixquilucan, dentro de Bosque Real (Plaza Trípode, Piso R): clases con coach en grupos chicos de lunes a sábado. InBody y clase muestra sin costo.",
+     "sub": "Zentro es un gym boutique en Huixquilucan, dentro de Bosque Real. Si vives en Bosque Real, nos tienes en la misma zona; si vienes de Interlomas, La Herradura o Tecamachalco, llegas por el Blvd. Bosque Real.",
+     "ruta": [("Dirección", "Blvd. Bosque Real 85, Plaza Trípode, Piso R"), ("Referencia", "junto al Hospital NOOR"),
+              ("Desde Interlomas", "8 a 9 km, unos 17 minutos (Google Maps)"), ("Desde La Herradura", "9.5 a 10 km, unos 18 minutos (Google Maps)"),
+              ("Estacionamiento", "valet de Plaza Trípode, sin costo si dices que vienes a Zentro")],
+     "horas": "Entre semana hay clase desde las 5:40 y hasta las 19:20; los sábados, a las 7:30 y 9:00. El domingo está cerrado.",
      "faq": [("¿En qué parte de Huixquilucan está Zentro?", "Dentro de Bosque Real, en Plaza Trípode (Blvd. Bosque Real 85, Piso R), junto al Hospital NOOR. Queda cerca de Interlomas, La Herradura y Tecamachalco."),
              ("¿Qué clases hay?", "Functional Training (la clase base), HYROX, Calistenia y Booty Camp. Todas con coach y en grupos chicos."),
-             ("¿Dónde me estaciono?", "En el valet de Plaza Trípode. Dile que vienes a Zentro y no pagas estacionamiento.")]},
+             ("¿Abren el fin de semana?", "El sábado hay clase a las 7:30 y a las 9:00. El domingo está cerrado.")]},
 ]
 FAQ_COMUN = [("¿Cómo empiezo?", "Con tu InBody gratis (unos 20 minutos) o con una clase muestra sin costo. Los dos se agendan en un minuto en la App Zentro, sin crear cuenta.")]
 
@@ -64,6 +74,7 @@ def pagina(z):
             {"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://zentrocf.com/"},
             {"@type": "ListItem", "position": 2, "name": f"{z['h1a']} {z['h1b']}", "item": url}]},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}]}
+    filas_ruta = "\n        ".join(f"<tr><td>{k}</td><td>{v}</td></tr>" for k, v in z["ruta"])
     faq_html = "\n".join(f"      <details><summary>{q}</summary><p>{a}</p></details>" for q, a in faqs)
     return f"""<!doctype html>
 <html lang="es">
@@ -102,7 +113,7 @@ def pagina(z):
       </div>
       <p class="micro"><span>El InBody y la clase muestra no cuestan nada.</span><span>Te contestamos al momento por WhatsApp</span></p>
     </div>
-    <figure class="hero-fig retrato"><img src="/img/portada.jpg" width="720" height="844" fetchpriority="high" alt="Clase en Zentro Community Fitness, gym en Bosque Real"></figure>
+    <figure class="hero-fig retrato"><img src="/img/portada.jpg" width="720" height="844" fetchpriority="high" alt="Clase en Zentro Community Fitness, gym en Bosque Real cerca de {z['zona']}"></figure>
   </div>
 </section>
 
@@ -139,11 +150,15 @@ def pagina(z):
         <tr><td>Calistenia</td><td>Lun, mié y vie 7:00 · 9:00</td></tr>
         <tr><td>Booty Camp</td><td>Mar y jue 7:00 · 9:00</td></tr>
         </table>
+        <p class="lede" style="margin-top:18px">{z['horas']}</p>
       </div>
       <div>
-        <p class="label">Cómo llegar</p>
+        <p class="label">Cómo llegar desde {z['zona']}</p>
         <h2>Plaza Trípode<em>dentro de Bosque Real</em></h2>
-        <p class="lede">{z['llegar']} Dile al valet que vienes a Zentro y no pagas estacionamiento.</p>
+        <table class="hours" aria-label="Cómo llegar desde {z['zona']}" style="margin-top:30px">
+        {filas_ruta}
+        </table>
+        <p class="lede" style="margin-top:18px">Dile al valet que vienes a Zentro y no pagas estacionamiento.</p>
         <div class="ctas">{WA}<a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Zentro+Community+Fitness+Bosque+Real" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
       </div>
     </div>
