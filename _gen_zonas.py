@@ -31,7 +31,7 @@ GYM = {"@type": "ExerciseGym", "@id": "https://zentrocf.com/#gym", "name": "Zent
 # Distancias y tiempos: Google Maps, lunes 21-dic-2026 por la tarde (con tráfico normal de esa hora).
 ZONAS = [
     {"slug": "gym-interlomas", "zona": "Interlomas", "h1a": "Gym cerca", "h1b": "de Interlomas",
-     "title": "Gym cerca de Interlomas, en Bosque Real | Clases con coach · Zentro",
+     "title": "Gym en Bosque Real, a 8 km de Interlomas | Clases con coach · Zentro",
      "desc": "Gimnasio a unos 8 km de Interlomas, por el Viaducto Bosque Real: Functional Training, HYROX y Calistenia con coach en grupos chicos. Valet sin costo e InBody gratis.",
      "sub": "Si vives o trabajas en Interlomas, Zentro te queda a unos 8 km, dentro de Bosque Real. Entrenas en grupos chicos, con un coach que sabe tu nombre, y mides tu avance con InBody.",
      "ruta": [("Desde", "Centro Comercial Interlomas"), ("Distancia", "8 a 9 km"), ("En coche", "unos 17 minutos, según Google Maps"),
@@ -41,7 +41,7 @@ ZONAS = [
              ("¿Puedo entrenar antes o después de la oficina?", "Sí. Entre semana hay clase desde las 5:40 y hasta las 19:20. Las de 5:40 y 6:00 terminan antes de las 7:15, y en la tarde hay a las 17:00, 18:10 y 19:20."),
              ("¿Hay clases de HYROX cerca de Interlomas?", "Sí. En Zentro hay HYROX con coach de lunes a viernes a las 5:40, 8:00 y 18:10: carrera y estaciones como sled, SkiErg, remo y wall balls.")]},
     {"slug": "gym-la-herradura", "zona": "La Herradura", "h1a": "Gym cerca", "h1b": "de La Herradura",
-     "title": "Gym cerca de La Herradura, en Bosque Real | Clases con coach · Zentro",
+     "title": "Gym en Bosque Real, a 10 km de La Herradura | Clases con coach · Zentro",
      "desc": "Gimnasio a unos 10 km de La Herradura, por el Blvd. Bosque Real: clases con coach en grupos chicos, en la mañana y en la tarde. Estacionamiento sin costo e InBody gratis.",
      "sub": "Si vives en La Herradura, Zentro te queda a unos 10 km por el Blvd. Bosque Real. Clases en grupos chicos para cualquier nivel, con un coach que ajusta cada ejercicio a ti.",
      "ruta": [("Desde", "Paseo de la Herradura"), ("Distancia", "9.5 a 10 km"), ("En coche", "unos 18 minutos, según Google Maps"),
@@ -51,7 +51,7 @@ ZONAS = [
              ("¿Hay clases a media mañana?", "Sí. Functional Training a las 8:30 y a las 9:45, y a las 9:00 Calistenia (lunes, miércoles y viernes) o Booty Camp (martes y jueves)."),
              ("¿Necesito experiencia?", "No. Las clases son para cualquier nivel: el coach ajusta cargas y ejercicios a ti desde el primer día.")]},
     {"slug": "gym-huixquilucan", "zona": "Huixquilucan", "h1a": "Gym en", "h1b": "Huixquilucan",
-     "title": "Gimnasio en Huixquilucan con coach | Gym en Bosque Real · Zentro",
+     "title": "Gym en Bosque Real, Huixquilucan | Gimnasio con coach · Zentro",
      "desc": "Gym en Huixquilucan, dentro de Bosque Real (Plaza Trípode, Piso R): clases con coach en grupos chicos de lunes a sábado. InBody y clase muestra sin costo.",
      "sub": "Zentro es un gym boutique en Huixquilucan, dentro de Bosque Real. Si vives en Bosque Real, nos tienes en la misma zona; si vienes de Interlomas, La Herradura o Tecamachalco, llegas por el Blvd. Bosque Real.",
      "ruta": [("Dirección", "Blvd. Bosque Real 85, Plaza Trípode, Piso R"), ("Referencia", "junto al Hospital NOOR"),
