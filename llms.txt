@@ -20,7 +20,7 @@
 ## Precios (públicos, en MXN)
 - Diagnóstico InBody: sin costo.
 - ZentroFit (clases ilimitadas): $3,999 cada 28 días.
-- Reto 6 Semanas: $12,500, con InBody inicial y final, plan nutricional y pesajes; si cumples el plan y no bajas 5 kg, te devolvemos tu dinero.
+- Reto 6 Semanas: $12,500, con InBody inicial y final, plan nutricional y pesajes; si bajas 5 kg, vienes a 3 clases por semana y no faltas a tus 6 pesajes, te regresamos tu dinero.
 - Anualidad: $44,989. Clase suelta: $300.
 
 ## Horario de clases
