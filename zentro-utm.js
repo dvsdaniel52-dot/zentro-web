@@ -61,6 +61,7 @@
 
   // ---- 2) botones de WhatsApp: el texto de siempre + (página · canal)
   function pagina() {
+    var fija = document.documentElement.getAttribute("data-pagina"); if (fija) return fija;
     var p = location.pathname.replace(/^\/+|\/+$/g, "").split("/")[0].replace(/\.html$/, "");
     if (p === "index") p = "";
     return PAGINAS.hasOwnProperty(p) ? PAGINAS[p] : (p || "Inicio");
@@ -77,7 +78,8 @@
     try {
       var url = new URL(a.href, location.href);
       if (!/(^|\.)wa\.me$/.test(url.hostname) || url.pathname.replace(/\//g, "") !== WA) return;
-      url.searchParams.set("text", textoWa());
+      var antes = url.searchParams.get("text") || "";   // página nueva: se respeta lo que sigue (nombre, meta, día y hora)
+      url.searchParams.set("text", textoWa() + antes.replace(/^Hola Zentro, quiero información(\s*\([^)]*\))?/, ""));
       a.href = url.toString();
       a.setAttribute("data-zwa", "1");
     } catch (e) {}
