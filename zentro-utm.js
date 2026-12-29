@@ -71,6 +71,7 @@
     var n = NOMBRES[canal] || canal;
     return canal === "google" && /cpc|paid|ads/.test(medio) ? "Google Ads" : n;
   }
+  window.ZENTRO_WEB = function () { return { pagina: pagina(), canal: nombreCanal() }; };   // lo usa zentro-popup.js (29-dic-2026)
   function textoWa() {
     return TEXTO + " (" + pagina() + " · " + nombreCanal() + ")";
   }

@@ -7,3 +7,4 @@ Diseño (rediseño 8-dic-2026): la meta de cada página es que la persona pida i
 - `zentro.css`: estilos compartidos de todas las páginas; fuentes propias en `fonts/` (Montserrat y Playfair Display itálica).
 - `zentro.js`: movimiento sutil (aparece al bajar) y flechas del Muro. `zentro-utm.js`: canal y página en ligas de la App y de WhatsApp.
 - Las páginas de zona (Interlomas, La Herradura, Huixquilucan) salen de `python _gen_zonas.py`, que toma menú, pie y bloques de `hyrox-bosque-real/index.html`.
+- `zentro-popup.js` (29-dic-2026): pop up para quien se está yendo; InBody o clase muestra. Guarda el contacto en la App (`POST /api/public/popup`) y aparta en su agenda pública.
