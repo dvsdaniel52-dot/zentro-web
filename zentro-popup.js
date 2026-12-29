@@ -101,7 +101,7 @@
       '<label class="f" for="t">Celular</label><input class="in" id="t" type="tel" inputmode="tel" autocomplete="tel" placeholder="55 1234 5678" value="' + esc(e.tel) + '">' +
       '<label class="f" for="m">Correo</label><input class="in" id="m" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="tucorreo@ejemplo.com" value="' + esc(e.correo) + '">' +
       '<div class="hp" aria-hidden="true"><label>No llenar <input id="w" tabindex="-1" autocomplete="off"></label></div>' +
-      '<label class="ch"><input type="checkbox" id="a"' + (e.acepto ? " checked" : "") + '><span>Acepto el <a href="/aviso-de-privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a> y que Zentro me contacte por WhatsApp, llamada o correo para mi visita.</span></label>' +
+      '<label class="ch"><input type="checkbox" id="a"' + (e.acepto ? " checked" : "") + '><span>Acepto el <a href="/aviso-de-privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a> y que Zentro me contacte por WhatsApp, llamada o correo, también con promociones.</span></label>' +
       '<p class="er" id="er" role="alert" hidden></p><button class="b" type="submit">Ver las horas libres</button></form><button class="no" type="button" data-no>No, gracias</button>');
     primeros();
     $$("[name=o]").forEach(function (r) { r.addEventListener("change", function () { e.oferta = r.value; $$(".op label").forEach(function (l) { l.className = l.contains(r) ? "si" : ""; }); }); });
@@ -166,7 +166,7 @@
     e.nombre = n;
     if (n.length < 3) return falla("Escribe tu nombre y apellido.", "#n");
     boton.disabled = true; boton.textContent = "Apartando…";
-    pide("agenda/" + e.oferta + "/book", { starts_at: e.hora, name: n, phone: e.tel, email: e.correo, accept_privacy: true, fuente: "otro", src: "web-boton-popup" })
+    pide("agenda/" + e.oferta + "/book", { starts_at: e.hora, name: n, phone: e.tel, email: e.correo, accept_privacy: true, src: "web-popup", utm: de().canal })
       .then(function (r) { anota("cita", 90); avisa("popup_cita"); paso3(r); })
       .catch(function (err) {
         boton.disabled = false;
